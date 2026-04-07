@@ -1,0 +1,78 @@
+#include <iostream>
+#include <vector>
+#include <string>
+#include <iomanip>
+
+using namespace std;
+
+class Product {
+public:
+    int id;
+    string name;
+    int quantity;
+    double price;
+
+    Product(int i, string n, int q, double p) 
+        : id(i), name(n), quantity(q), price(p) {}
+
+    void display() const {
+        cout << setw(5) << id << setw(20) << name 
+             << setw(10) << quantity << setw(10) << fixed << setprecision(2) << price << endl;
+    }
+};
+
+class Warehouse {
+private:
+    vector<Product> inventory;
+
+public:
+    void addProduct() {
+        int id, qty;
+        string name;
+        double price;
+
+        cout << "\nEnter Product ID: "; cin >> id;
+        cin.ignore(); 
+        cout << "Enter Product Name: "; getline(cin, name);
+        cout << "Enter Quantity: "; cin >> qty;
+        cout << "Enter Price: "; cin >> price;
+
+        inventory.emplace_back(id, name, qty, price);
+        cout << "\nProduct added successfully!\n";
+    }
+
+    void viewStock() {
+        if (inventory.empty()) {
+            cout << "\nWarehouse is empty.\n";
+            return;
+        }
+        cout << "\n" << string(45, '-') << "\n";
+        cout << setw(5) << "ID" << setw(20) << "Product Name" 
+             << setw(10) << "Qty" << setw(10) << "Price" << endl;
+        cout << string(45, '-') << "\n";
+        for (const auto& p : inventory) {
+            p.display();
+        }
+    }
+};
+
+int main() {
+    Warehouse myWarehouse;
+    int choice;
+
+    while (true) {
+        cout << "\n--- Warehouse Stock Management ---";
+        cout << "\n1. Add New Product";
+        cout << "\n2. View Current Stock";
+        cout << "\n3. Exit";
+        cout << "\nSelect an option: ";
+        cin >> choice;
+
+        switch (choice) {
+            case 1: myWarehouse.addProduct(); break;
+            case 2: myWarehouse.viewStock(); break;
+            case 3: return 0;
+            default: cout << "Invalid selection. Try again.\n";
+        }
+    }
+}
